@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IPNOTEC VIP | Glass Phone Interface</title>
+    <title>IPNOTEC VIP | Phone Emulation</title>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:wght@400;700&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
@@ -22,7 +22,7 @@
             
             /* Backgrounds */
             --bg: #000000;
-            --card: rgba(17, 17, 17, 0.8);
+            --card: rgba(17, 17, 17, 0.9);
             --text: #ffffff;
             
             /* Effects */
@@ -56,7 +56,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 0;
+            padding: 20px;
         }
         
         /* Cyber Grid Background */
@@ -90,36 +90,56 @@
             100% { top: 99%; }
         }
         
-        /* Glass Phone Container - Full Screen */
-        .phone {
-            width: 100%;
-            height: 100vh;
-            background: rgba(30, 30, 30, 0.7);
-            overflow: hidden;
+        /* Phone Container with Physical Appearance */
+        .phone-container {
             position: relative;
+            width: 375px;
+            height: 780px;
+            border-radius: 40px;
+            overflow: hidden;
             box-shadow: 
-                0 0 0 1px rgba(255, 255, 255, 0.1),
-                0 0 30px rgba(143, 0, 240, 0.3),
-                inset 0 0 20px rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+                0 0 0 2px rgba(255, 255, 255, 0.1),
+                0 0 50px rgba(0, 0, 0, 0.8),
+                inset 0 0 30px rgba(255, 255, 255, 0.05);
+            background: #111;
+            z-index: 10;
         }
         
-        /* Phone Frame with Coding Text */
+        /* Phone Frame with Backlit Effect */
         .phone-frame {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: 1;
+            border-radius: 40px;
+            box-shadow: 
+                inset 0 0 0 15px rgba(255, 255, 255, 0.03),
+                0 0 0 15px rgba(30, 30, 30, 0.9);
             pointer-events: none;
+            z-index: 1;
             overflow: hidden;
+        }
+        
+        .backlit-border {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 40px;
+            box-shadow: 
+                inset 0 0 30px var(--frame-color),
+                0 0 50px var(--frame-color);
+            opacity: 0.7;
+            pointer-events: none;
+            z-index: 2;
+            transition: var(--transition);
         }
         
         .frame-top, .frame-bottom, .frame-left, .frame-right {
             position: absolute;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.8);
             border: 2px solid var(--frame-color);
             box-shadow: 0 0 20px var(--frame-color), inset 0 0 20px var(--frame-color);
         }
@@ -164,6 +184,7 @@
             white-space: nowrap;
             animation: scrollCode 20s linear infinite;
             text-shadow: 0 0 5px var(--frame-color);
+            opacity: 0.7;
         }
         
         @keyframes scrollCode {
@@ -171,12 +192,31 @@
             100% { transform: translateY(100vh); }
         }
         
-        .screen {
-            width: 100%;
-            height: 100%;
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 30px;
+            background: #111;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 3;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .phone-screen {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            background: rgba(10, 10, 10, 0.9);
+            border-radius: 30px;
             overflow: hidden;
-            position: relative;
             z-index: 2;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
         }
         
         .status-bar {
@@ -188,7 +228,7 @@
             color: var(--violet);
             font-weight: 600;
             font-family: var(--font-futuristic);
-            font-size: 16px;
+            font-size: 14px;
         }
         
         .tab-bar {
@@ -206,7 +246,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            font-size: 14px;
+            font-size: 12px;
             color: #888;
             cursor: pointer;
             transition: var(--transition);
@@ -219,7 +259,7 @@
         }
         
         .tab i {
-            font-size: 24px;
+            font-size: 20px;
             margin-bottom: 4px;
         }
         
@@ -232,7 +272,7 @@
         
         /* Home Screen */
         .header {
-            font-size: 28px;
+            font-size: 24px;
             font-weight: 700;
             margin-bottom: 25px;
             color: var(--violet);
@@ -279,6 +319,60 @@
             box-shadow: 0 5px 20px rgba(143, 0, 240, 0.6);
         }
         
+        .payment-button {
+            background: linear-gradient(90deg, var(--green), var(--yellow));
+            color: #000;
+            font-weight: bold;
+            padding: 18px 25px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: var(--font-futuristic);
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            width: 100%;
+            margin: 25px 0 15px;
+            box-shadow: 0 0 20px rgba(69, 222, 16, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .payment-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 25px rgba(69, 222, 16, 0.8);
+        }
+        
+        .future-button {
+            background: linear-gradient(90deg, var(--orange), var(--red));
+            color: var(--white);
+            font-weight: bold;
+            padding: 18px 25px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: var(--font-futuristic);
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            width: 100%;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(255, 105, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .future-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 25px rgba(255, 105, 0, 0.8);
+        }
+        
         /* I-ID Generation */
         .form-group {
             margin-bottom: 20px;
@@ -292,7 +386,7 @@
             font-family: var(--font-futuristic);
             text-transform: uppercase;
             letter-spacing: 1px;
-            font-size: 16px;
+            font-size: 14px;
         }
         
         .form-group input, .form-group select, .form-group textarea {
@@ -330,7 +424,7 @@
         }
         
         .id-part {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 600;
             color: var(--violet);
             text-shadow: 0 0 5px rgba(143, 0, 240, 0.5);
@@ -362,15 +456,15 @@
         
         .avatar-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
             margin-top: 25px;
         }
         
         .avatar-card {
             background: rgba(0, 0, 0, 0.5);
             border-radius: 12px;
-            padding: 20px;
+            padding: 15px;
             text-align: center;
             border: 1px solid;
             transition: var(--transition);
@@ -389,25 +483,25 @@
             justify-content: center;
             font-weight: 600;
             font-family: var(--font-futuristic);
-            font-size: 18px;
+            font-size: 16px;
         }
         
         .avatar-name {
             font-weight: 600;
             margin-bottom: 8px;
             color: #fff;
-            font-size: 18px;
+            font-size: 16px;
         }
         
         .avatar-id {
-            font-size: 14px;
+            font-size: 12px;
             color: var(--current-color);
             font-family: var(--font-id);
             margin-bottom: 8px;
         }
         
         .avatar-purpose {
-            font-size: 13px;
+            font-size: 11px;
             color: #ccc;
             margin-top: 8px;
         }
@@ -429,14 +523,14 @@
         }
         
         .stat-number {
-            font-size: 28px;
+            font-size: 24px;
             font-weight: 700;
             color: var(--current-color);
             font-family: var(--font-futuristic);
         }
         
         .stat-label {
-            font-size: 14px;
+            font-size: 12px;
             color: #ccc;
             margin-top: 8px;
         }
@@ -459,7 +553,7 @@
             padding: 15px 20px;
             border-radius: 18px;
             margin-bottom: 15px;
-            font-size: 16px;
+            font-size: 14px;
             position: relative;
         }
         
@@ -479,14 +573,14 @@
         }
         
         .message-sender {
-            font-size: 14px;
+            font-size: 12px;
             color: var(--current-color);
             margin-bottom: 8px;
             font-weight: 600;
         }
         
         .message-time {
-            font-size: 12px;
+            font-size: 10px;
             color: #888;
             text-align: right;
             margin-top: 8px;
@@ -505,7 +599,7 @@
             border-radius: 25px;
             border: 1px solid rgba(51, 51, 51, 0.5);
             outline: none;
-            font-size: 16px;
+            font-size: 14px;
             background: rgba(34, 34, 34, 0.8);
             color: #fff;
         }
@@ -539,32 +633,23 @@
         }
         
         /* Responsive */
-        @media (max-width: 768px) {
+        @media (max-width: 480px) {
+            .phone-container {
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+            }
+            
+            .phone-frame {
+                border-radius: 0;
+            }
+            
+            .phone-screen {
+                border-radius: 0;
+            }
+            
             .avatar-grid {
                 grid-template-columns: 1fr 1fr;
-            }
-            
-            .stats-container {
-                flex-direction: column;
-                gap: 15px;
-            }
-            
-            .stat-box {
-                margin: 0;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .avatar-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .tab {
-                font-size: 12px;
-            }
-            
-            .tab i {
-                font-size: 20px;
             }
         }
     </style>
@@ -574,16 +659,18 @@
     <div class="glow-line" style="animation-duration: 12s;"></div>
     <div class="glow-line" style="animation-delay: -5s; animation-direction: alternate-reverse;"></div>
     
-    <div class="phone">
-        <!-- Phone Frame with Coding Text -->
+    <div class="phone-container">
+        <!-- Phone Frame with Backlit Effect -->
         <div class="phone-frame" id="phone-frame">
+            <div class="backlit-border"></div>
             <div class="frame-top"></div>
             <div class="frame-bottom"></div>
             <div class="frame-left"></div>
             <div class="frame-right"></div>
+            <div class="phone-notch"></div>
         </div>
         
-        <div class="screen">
+        <div class="phone-screen">
             <div class="status-bar">
                 <span>IPNOTEC VIP</span>
                 <span id="current-time">19:41</span>
@@ -802,15 +889,40 @@
             `;
             content.appendChild(statsCard);
             
+            // Payment and Future buttons
+            const paymentCard = document.createElement('div');
+            paymentCard.className = 'card';
+            paymentCard.innerHTML = `
+                <h3 style="color: var(--violet); margin-bottom: 20px; font-family: var(--font-futuristic); text-align: center;">Unlock Your Future</h3>
+                <button class="payment-button" onclick="processPayment()">
+                    <i class="fas fa-lock"></i> PAY Rs 1001
+                </button>
+                <button class="future-button" onclick="stepIntoFuture()">
+                    STEP INTO THE FUTURE <i class="fas fa-arrow-right"></i>
+                </button>
+                <p style="text-align: center; font-size: 14px; color: #ccc; margin-top: 10px;">Complete payment to activate all IPNOTEC VIP features</p>
+            `;
+            content.appendChild(paymentCard);
+            
             const actionCard = document.createElement('div');
             actionCard.className = 'card';
             actionCard.innerHTML = `
                 <h3 style="color: var(--violet); margin-bottom: 20px; font-family: var(--font-futuristic);">Quick Actions</h3>
                 <button class="button-primary" onclick="loadTab('identity')">Create Identity</button>
                 <button class="button-primary" onclick="loadTab('avatars')" style="background: linear-gradient(90deg, var(--indigo), var(--blue));">Forge Avatar</button>
-                <button class="button-primary" onclick="loadTab('future11')" style="background: linear-gradient(90deg, var(--green), var(--yellow));">Join Future11</button>
+                <button class="button-primary" onclick="loadTab('future11')" style="background: linear-gradient(90deg, var(--green), var(--yellow)); color: #000;">Join Future11</button>
             `;
             content.appendChild(actionCard);
+        }
+        
+        function processPayment() {
+            alert("Payment processing...\n\nRedirecting to secure payment gateway for Rs 1001");
+            // In a real app, this would integrate with a payment processor
+        }
+        
+        function stepIntoFuture() {
+            alert("Welcome to the Future!\n\nYour IPNOTEC VIP journey begins now.");
+            loadTab('identity');
         }
         
         // Identity Screen
@@ -956,7 +1068,7 @@
                         <div class="avatar-name">${avatar.name}</div>
                         <div class="avatar-id">${avatar.tribe}.${avatar.city}.${avatar.name}</div>
                         <div class="avatar-purpose">${avatar.reason}</div>
-                        <button class="button-primary" onclick="enterChatWithAvatar('${avatar.id}')" style="margin-top: 15px; padding: 10px 15px; font-size: 14px;">
+                        <button class="button-primary" onclick="enterChatWithAvatar('${avatar.id}')" style="margin-top: 15px; padding: 10px 15px; font-size: 12px;">
                             Connect to Future11
                         </button>
                     `;
@@ -1122,7 +1234,7 @@
             
             const chatContainer = document.createElement('div');
             chatContainer.className = 'chat-container';
-            chatContainer.style.height = 'calc(100vh - 300px)';
+            chatContainer.style.height = 'calc(100vh - 400px)';
             chatContainer.innerHTML = `
                 <div class="chat-messages" id="chatMessages"></div>
                 <div class="chat-input">
